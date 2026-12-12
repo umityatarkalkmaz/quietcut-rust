@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/umityatarkalkmaz/quietcut-rust/compare/v0.1.0...v0.1.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update serde_json to 1.0.157 ([9cbc3a5](https://github.com/umityatarkalkmaz/quietcut-rust/commit/9cbc3a5c867934fbb8e3f55a4fb04a3cbab9d19a))
+* **deps:** update serde_json to 1.0.157 ([1bb5a84](https://github.com/umityatarkalkmaz/quietcut-rust/commit/1bb5a840416e072b3488e55c48a3cca337329ec4))
+
 ## 0.1.0 (2026-09-24)
 
 

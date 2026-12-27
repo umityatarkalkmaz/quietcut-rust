@@ -86,10 +86,11 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name }}
           persist-credentials: false
 
-      - name: Install Rust stable
+      # The version comes from `rust-toolchain.toml`; `target add` applies to it.
+      - name: Install Rust
         run: |
-          rustup toolchain install stable --profile minimal --target "$TARGET" --no-self-update
-          rustup default stable
+          rustup toolchain install --no-self-update
+          rustup target add "$TARGET"
           rustc --version
 
       - name: Resolve version

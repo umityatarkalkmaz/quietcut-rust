@@ -158,12 +158,12 @@ mod tests {
     fn intersect_intervals_ignores_touching_edges() {
         let left = intervals(&[(0.0, 5.0)]);
         let right = intervals(&[(5.0, 9.0)]);
-        assert!(intersect_intervals(&left, &right).is_empty());
+        assert_eq!(intersect_intervals(&left, &right), []);
     }
 
     #[test]
     fn intersect_intervals_with_empty_side_is_empty() {
-        assert!(intersect_intervals(&intervals(&[(0.0, 5.0)]), &[]).is_empty());
+        assert_eq!(intersect_intervals(&intervals(&[(0.0, 5.0)]), &[]), []);
     }
 
     #[test]
@@ -198,7 +198,10 @@ mod tests {
     #[test]
     fn complement_intervals_of_full_silence_is_empty() {
         let silences = intervals(&[(0.0, 25.0)]);
-        assert!(complement_intervals(&silences, Interval::new(0.0, 20.0)).is_empty());
+        assert_eq!(
+            complement_intervals(&silences, Interval::new(0.0, 20.0)),
+            []
+        );
     }
 
     #[test]

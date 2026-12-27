@@ -40,7 +40,7 @@ download until the quarantine flag is removed:
 xattr -d com.apple.quarantine ~/.local/bin/quietcut
 ```
 
-To build from source instead: `cargo install --locked --path .` (Rust 1.88+).
+To build from source instead: `cargo install --locked --path .` (Rust 1.99+).
 
 ## Usage
 
@@ -97,8 +97,8 @@ so a run can never pass without having exercised ffmpeg.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request, and on
 `main` as the first stage of the release workflow: build and test on Linux and
-macOS with the latest stable Rust, build and test on Linux with the minimum
-supported Rust (1.88), plus a format and clippy job. The test jobs install
+macOS with the Rust version pinned in `rust-toolchain.toml`, plus a format and
+clippy job. The test jobs install
 ffmpeg and set `QUIETCUT_REQUIRE_FFMPEG`.
 
 To confirm offline operation:

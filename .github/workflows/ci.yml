@@ -28,28 +28,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Linux, stable
+          - name: Linux
             os: ubuntu-latest
-            toolchain: stable
-          - name: macOS, stable
+          - name: macOS
             os: macos-latest
-            toolchain: stable
-          # Keeps `rust-version` in Cargo.toml honest.
-          - name: Linux, MSRV
-            os: ubuntu-latest
-            toolchain: "1.88"
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install Rust ${{ matrix.toolchain }}
-        env:
-          TOOLCHAIN: ${{ matrix.toolchain }}
+      # `rust-toolchain.toml` names the version, which is also `rust-version` in
+      # Cargo.toml, so testing with it tests the oldest supported Rust.
+      - name: Install Rust
         run: |
-          rustup toolchain install "$TOOLCHAIN" --profile minimal --no-self-update
-          rustup default "$TOOLCHAIN"
+          rustup toolchain install --no-self-update
           rustc --version
 
       - name: Install ffmpeg (Linux)
@@ -83,10 +76,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Rust stable
-        run: |
-          rustup toolchain install stable --profile minimal --component rustfmt,clippy --no-self-update
-          rustup default stable
+      - name: Install Rust
+        run: rustup toolchain install --no-self-update
 
       - name: Check formatting
         run: cargo fmt --check

@@ -35,6 +35,8 @@ impl FrameRate {
     ///
     /// Rounding to nearest is monotonic, so snapped cut points keep their
     /// original order and adjacent segments can never start overlapping.
+    // A float cast saturates, and no recording comes near `i64::MAX` frames.
+    #[allow(clippy::cast_possible_truncation)]
     pub fn snap_to_frame(&self, seconds: f64) -> i64 {
         if !seconds.is_finite() || seconds <= 0.0 {
             return 0;
@@ -42,6 +44,8 @@ impl FrameRate {
         (seconds * self.fps()).round() as i64
     }
 
+    // Exact up to 2^53 frames, which is millions of years at any frame rate.
+    #[allow(clippy::cast_precision_loss)]
     pub fn frame_to_seconds(&self, frames: i64) -> f64 {
         frames as f64 / self.fps()
     }

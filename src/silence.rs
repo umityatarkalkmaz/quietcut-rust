@@ -156,19 +156,19 @@ size=N/A time=00:00:20.00 bitrate=N/A speed=  42x
     fn parse_silence_log_drops_zero_length_ranges() {
         let log = "[silencedetect @ 0x1] silence_start: 5.0\n\
                    [silencedetect @ 0x1] silence_end: 5.0 | silence_duration: 0\n";
-        assert!(parse_silence_log(log, 20.0).is_empty());
+        assert_eq!(parse_silence_log(log, 20.0), []);
     }
 
     #[test]
     fn parse_silence_log_ignores_unrelated_output() {
         let log = "Input #0, matroska,webm, from 'a.mkv':\n  Duration: 00:00:20.00\n";
-        assert!(parse_silence_log(log, 20.0).is_empty());
+        assert_eq!(parse_silence_log(log, 20.0), []);
     }
 
     #[test]
     fn parse_silence_log_ignores_malformed_values() {
         let log = "[silencedetect @ 0x1] silence_start: NaN\n\
                    [silencedetect @ 0x1] silence_start: abc\n";
-        assert!(parse_silence_log(log, 20.0).is_empty());
+        assert_eq!(parse_silence_log(log, 20.0), []);
     }
 }

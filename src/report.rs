@@ -7,6 +7,8 @@ use crate::interval::{self, Interval};
 use crate::pipeline::{Analysis, DetectionConfig};
 
 /// Formats a timestamp as `HH:MM:SS.mmm`.
+// A float cast saturates, and no recording comes near `i64::MAX` milliseconds.
+#[allow(clippy::cast_possible_truncation)]
 pub fn format_timecode(seconds: f64) -> String {
     let total_ms = if seconds.is_finite() && seconds > 0.0 {
         (seconds * 1000.0).round() as i64

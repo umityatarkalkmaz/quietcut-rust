@@ -144,11 +144,12 @@ fn build_config(fixture: &Path, extra: &[&str]) -> DetectionConfig {
         "analyze".to_string(),
         fixture.to_string_lossy().into_owned(),
     ];
-    argv.extend(extra.iter().map(|value| value.to_string()));
+    argv.extend(extra.iter().map(std::string::ToString::to_string));
 
     let cli = Cli::try_parse_from(argv).expect("arguments must parse");
-    let CliCommand::Analyze(args) = &cli.command;
-    args.build_detection_config()
+    let CliCommand::Analyze(detection) = &cli.command;
+    detection
+        .build_detection_config()
         .expect("arguments must validate")
 }
 
@@ -262,6 +263,8 @@ fn analyze_resolves_streams_by_explicit_index() {
     assert_overlap_cut(&analysis);
 }
 
+// The fixture is seconds long, so every frame number is exact as an `f64`.
+#[allow(clippy::cast_precision_loss)]
 #[test]
 fn analyze_keeps_cut_points_on_the_frame_grid() {
     let fixture = fixture_or_skip!(titled_fixture());
@@ -354,7 +357,7 @@ fn analyze_honours_padding_and_min_silence() {
 
     // The overlap is 3 s wide, so a 4 s minimum must discard it.
     let strict = run_analysis(fixture, &["--min-silence", "4"]);
-    assert!(strict.silences.is_empty());
+    assert_eq!(strict.silences, []);
 }
 
 #[test]

@@ -2,7 +2,7 @@
 name = "quietcut"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.99"
 description = "Detect silent sections in OBS multi-track recordings and export a cut timeline"
 license = "MIT"
 publish = false
@@ -17,4 +17,12 @@ thiserror = "2.0.20"
 unsafe_code = "forbid"
 
 [lints.clippy]
-all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Pedantic lints allowed on purpose: the library half of this crate is not
+# published, and `error.rs` already documents every failure in one place.
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+# Restriction lints enabled on purpose:
+undocumented_unsafe_blocks = "deny"
+unwrap_used = "warn"
+dbg_macro = "warn"

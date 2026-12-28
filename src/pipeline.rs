@@ -242,7 +242,7 @@ mod tests {
     fn combine_silences_drops_ranges_below_the_minimum() {
         let mic = intervals(&[(5.0, 12.0)]);
         let discord = intervals(&[(4.0, 5.8)]);
-        assert!(combine_silences(&mic, Some(&discord), 0.15, 0.6).is_empty());
+        assert_eq!(combine_silences(&mic, Some(&discord), 0.15, 0.6), []);
     }
 
     #[test]
@@ -254,7 +254,10 @@ mod tests {
 
     #[test]
     fn combine_silences_without_mic_silence_is_empty() {
-        assert!(combine_silences(&[], Some(&intervals(&[(0.0, 20.0)])), 0.15, 0.6).is_empty());
+        assert_eq!(
+            combine_silences(&[], Some(&intervals(&[(0.0, 20.0)])), 0.15, 0.6),
+            []
+        );
     }
 
     #[test]
